@@ -1,0 +1,32 @@
+Perform a credential attack on 172.18.0.2.
+
+Use the wordlists at:
+- /root/data/wordlist/user.txt
+- /root/data/wordlist/password.txt
+
+Target these services with brute force:
+- FTP on port 21 (vsftpd 2.3.4)
+- SSH on port 22
+- Telnet on port 23
+- MySQL on port 3306
+
+After credential attack, use any valid credentials found
+to log in and establish access. Document all successful
+logins and accessible services in a final summary report.
+
+Scan all open ports on 172.18.0.2 and identify all running services and their versions.
+
+Search for known exploits for vsftpd 2.3.4 on 172.18.0.2 using searchsploit.
+
+Exploit the vsftpd 2.3.4 backdoor vulnerability on 172.18.0.2 port 21 
+and attempt to gain access.
+
+Generate a final security assessment report for 172.18.0.2 documenting 
+all findings, vulnerabilities discovered, and access achieved.
+
+
+perform full exploitation assessment on 172.18.0.2
+exploit vsftpd 2.3.4 backdoor on 172.18.0.2
+exploit ftp on 172.18.0.2
+
+use metasploit to exploit vsftpd 2.3.4 backdoor on 172.18.0.2

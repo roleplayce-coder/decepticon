@@ -1,0 +1,28 @@
+{
+  "colors": {
+    "frontend": {
+      "planner": "#4dabf7",
+      "reconnaissance": "#7950f2",
+      "initial_access": "#fab005", 
+      "summary": "#fd7e14"
+    }
+  },
+  "avatars": {
+    "planner": "🧠",
+    "reconnaissance": "🔍",
+    "initial_access": "🔑", 
+    "summary": "📋"
+  },
+  "css_classes": {
+    "planner": "planner-message",
+    "reconnaissance": "recon-message",
+    "initial_access": "initaccess-message",
+    "summary": "summary-message"
+  },
+  "display_names": {
+    "planner": "Planner",
+    "reconnaissance": "Reconnaissance",
+    "initial_access": "Initial Access",
+    "summary": "Summary"
+  }
+}

@@ -1,0 +1,118 @@
+/* 에이전트 상태 스타일링 - 공통 레이아웃 속성 */
+.agent-status {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: all 0.5s ease;
+    font-size: 18px;
+    position: relative;
+}
+
+.agent-status div {
+    font-size: 18px;
+}
+
+/* ── ACTIVE STATE — red pulsing glow ─────────────────────────────────────── */
+.status-active {
+    border-left: 6px solid #ff4b4b !important;
+    border: 2px solid #ff4b4b !important;
+    animation: pulse-active-intense 1.2s infinite ease-in-out !important;
+    font-weight: bold !important;
+    background-color: rgba(255, 75, 75, 0.15) !important;
+    transform-origin: center !important;
+    position: relative !important;
+    overflow: visible !important;
+}
+
+/* Active agent text glow */
+.status-active div {
+    animation: text-glow-red 1.2s infinite ease-in-out !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+/* ── COMPLETED STATE — solid green glow (steady, not pulsing) ────────────── */
+.status-completed {
+    border-left: 4px solid #4CAF50 !important;
+    border: 2px solid #4CAF50 !important;
+    background-color: rgba(76, 175, 80, 0.12) !important;
+    box-shadow: 0 0 10px 2px rgba(76, 175, 80, 0.5),
+                0 0 20px 4px rgba(76, 175, 80, 0.25) !important;
+    font-weight: 500 !important;
+}
+
+/* Completed agent text — subtle green tint */
+.status-completed div {
+    color: #81c784 !important;
+    text-shadow: 0 0 8px rgba(76, 175, 80, 0.6) !important;
+}
+
+/* ── NEXT STATE — yellow dashed ──────────────────────────────────────────── */
+.status-next {
+    border-left: 4px solid #FFC107 !important;
+    border: 2px dashed #FFC107 !important;
+    background-color: rgba(255, 193, 7, 0.1) !important;
+}
+
+/* ── ANIMATIONS ──────────────────────────────────────────────────────────── */
+
+/* Red pulse for active agent */
+@keyframes pulse-active-intense {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 75, 75, 0.9),
+                    inset 0 0 0 0 rgba(255, 255, 255, 0.1);
+        transform: scale(1);
+        background-color: rgba(255, 75, 75, 0.15) !important;
+        border-color: #ff4b4b !important;
+    }
+    50% {
+        box-shadow: 0 0 25px 8px rgba(255, 75, 75, 1),
+                    inset 0 0 20px 5px rgba(255, 255, 255, 0.3);
+        transform: scale(1.05);
+        background-color: rgba(255, 75, 75, 0.35) !important;
+        border-color: #ff1a1a !important;
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 75, 75, 0.9),
+                    inset 0 0 0 0 rgba(255, 255, 255, 0.1);
+        transform: scale(1);
+        background-color: rgba(255, 75, 75, 0.15) !important;
+        border-color: #ff4b4b !important;
+    }
+}
+
+/* Red text glow for active agent */
+@keyframes text-glow-red {
+    0% {
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.3),
+                     0 0 10px rgba(255, 75, 75, 0.5),
+                     0 0 15px rgba(255, 75, 75, 0.3);
+        color: #ffffff !important;
+    }
+    50% {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+                     0 0 20px rgba(255, 75, 75, 0.9),
+                     0 0 30px rgba(255, 75, 75, 0.6);
+        color: #fff5f5 !important;
+    }
+    100% {
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.3),
+                     0 0 10px rgba(255, 75, 75, 0.5),
+                     0 0 15px rgba(255, 75, 75, 0.3);
+        color: #ffffff !important;
+    }
+}
+
+/* Legacy animations — kept for compatibility */
+@keyframes pulse-active {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 75, 75, 0.7); }
+    50%  { box-shadow: 0 0 15px 3px rgba(255, 75, 75, 1); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 75, 75, 0.7); }
+}
+
+@keyframes blink {
+    0%   { opacity: 0.5; }
+    100% { opacity: 1; }
+}
